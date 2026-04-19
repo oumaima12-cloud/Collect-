@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديوان الحبوب — متابعة التجميع 2026</title>
+<link rel="icon" type="image/png" href="download (1).png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f0f4f8;color:#222;direction:rtl}
+.page{max-width:700px;margin:0 auto;padding:1rem}
+.hdr-top{background:#fff;border-radius:12px 12px 0 0;padding:.8rem 1.5rem;display:flex;align-items:center;gap:14px;border-bottom:3px solid #c8922a}
+.hdr-top img{width:56px;height:56px;object-fit:contain;flex-shrink:0}
+.hdr-top .org h2{font-size:16px;font-weight:700;color:#2d6a1f;margin-bottom:1px}
+.hdr-top .org p{font-size:11px;color:#888}
+.hdr-main{background:#1a6eb5;padding:1rem 1.5rem;color:#fff}
+.hdr-main h1{font-size:18px;font-weight:700;margin-bottom:3px}
+.hdr-main p{font-size:11px;opacity:.8}
+.status-bar{background:#145fa0;padding:.4rem 1.5rem;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.si{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.85)}
+.dot{width:7px;height:7px;border-radius:50%;background:#4caf50;flex-shrink:0}
+.dot.w{background:#ff9800}.dot.r{background:#f44336}
+.card{background:#fff;border:0.5px solid #dde3ec;border-radius:12px;padding:1.25rem 1.5rem;margin-top:10px}
+.stitle{font-size:11px;font-weight:700;color:#1a6eb5;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid #e8eef5}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:13px;font-weight:600;color:#333;margin-bottom:5px}
+.req{color:#e53935;margin-right:2px}
+select,input[type=number],input[type=text]{width:100%;padding:8px 11px;border:0.5px solid #c5cfe0;border-radius:8px;font-size:14px;background:#fff;color:#222;font-family:inherit;direction:rtl}
+input[readonly]{background:#f5f7fa;color:#555;cursor:default}
+.si-wrap{position:relative}
+.si-input{width:100%;padding:9px 12px;border:1.5px solid #1a6eb5;border-radius:8px;font-size:14px;font-family:inherit;direction:rtl;background:#fff;color:#222}
+.si-input:focus{outline:none;box-shadow:0 0 0 3px rgba(26,110,181,.15)}
+.dd{display:none;position:absolute;top:100%;right:0;left:0;background:#fff;border:0.5px solid #c5cfe0;border-radius:8px;max-height:230px;overflow-y:auto;z-index:99;margin-top:2px;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.dd.open{display:block}
+.ddi{padding:8px 13px;cursor:pointer;font-size:13px;color:#222;border-bottom:0.5px solid #f0f4f8}
+.ddi:last-child{border-bottom:none}
+.ddi:hover{background:#e8f0fb;color:#1a6eb5}
+.ddi .sub{font-size:11px;color:#888;display:block;margin-top:1px}
+.ddi:hover .sub{color:#1a6eb5}
+.nores{padding:10px 13px;font-size:13px;color:#aaa}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.g4 label{font-size:12px}
+.g4 input{font-size:13px;padding:6px 8px}
+.tot{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 11px;background:#f5f7fa;border-radius:8px}
+.tot span{font-size:12px;color:#666;flex:1}
+.tot strong{font-size:14px;font-weight:700;color:#222}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.sc{background:#f5f7fa;border-radius:8px;padding:7px 9px}
+.sc .lb{font-size:11px;color:#888;margin-bottom:2px}
+.sc .vl{font-size:14px;font-weight:700;color:#222}
+.tw{margin-top:9px;padding:9px 13px;background:#f5f7fa;border-radius:8px}
+.tw .tl{font-size:12px;color:#666;margin-bottom:5px}
+.bt{height:6px;background:#dde3ec;border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px;background:#1a6eb5;transition:width .3s}
+.ups{background:#fff8e1;border:0.5px solid #ffe082;border-radius:12px;padding:1.25rem 1.5rem;margin-top:10px}
+.ups .stitle{color:#e65100;border-bottom-color:#ffe082}
+.rg{display:flex;gap:20px;margin-bottom:11px;flex-wrap:wrap}
+.ro{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;color:#333}
+.ro input[type=radio]{width:17px;height:17px;cursor:pointer;accent-color:#1a6eb5}
+.gps-info{background:#e8f5e9;border:0.5px solid #a5d6a7;border-radius:8px;padding:9px 13px;margin-top:7px;font-size:12px;color:#2e7d32}
+.gps-info.w{background:#fff3e0;border-color:#ffcc80;color:#e65100}
+.gps-info.r{background:#ffebee;border-color:#ef9a9a;color:#c62828}
+.btn-s{width:100%;padding:13px;background:#1a6eb5;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:13px;font-family:inherit}
+.btn-s:hover{background:#145fa0}
+.btn-s:disabled{background:#aaa;cursor:not-allowed}
+.btn-r{width:100%;padding:8px;background:none;color:#888;border:0.5px solid #dde3ec;border-radius:8px;font-size:13px;cursor:pointer;margin-top:6px;font-family:inherit}
+.suc{display:none;background:#e8f5e9;border:0.5px solid #66bb6a;border-radius:8px;padding:14px;color:#2e7d32;font-size:13px;text-align:center;margin-top:9px;line-height:1.7}
+.err{display:none;background:#ffebee;border:0.5px solid #ef9a9a;border-radius:8px;padding:12px;color:#c62828;font-size:13px;text-align:center;margin-top:9px}
+.sp{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ftr{text-align:center;margin-top:10px;padding:14px;background:#1a6eb5;border-radius:0 0 12px 12px;color:#fff}
+.ftr h2{font-size:15px;font-weight:700;margin-bottom:3px}
+.ftr p{font-size:10px;opacity:.7;margin-top:2px}
+.uid-txt{font-size:9px;opacity:.4;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <div class="hdr-top">
+    <img src="download.png" alt="ديوان الحبوب">
+    <div class="org">
+      <h2>ديوان الحبوب — تونس</h2>
+      <p>Office des Céréales — République Tunisienne</p>
+    </div>
+  </div>
+  <div class="hdr-main">
+    <h1>فيشة متابعة تجميع الحبوب</h1>
+    <p>مراكز التجميع الخاصة — موسم 2026</p>
+  </div>
+  <div class="status-bar">
+    <div class="si"><div class="dot r" id="gd"></div><span id="gs">جارٍ تحديد الموقع...</span></div>
+    <div class="si"><div class="dot" id="nd"></div><span id="ns">الشبكة...</span></div>
+    <div class="si" style="margin-right:auto"><span id="dt"></span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="stitle">تحديد مركز التجميع</div>
+  <div class="field">
+    <label>البحث عن المركز أو الخزان <span class="req">*</span></label>
+    <div class="si-wrap">
+      <input type="text" class="si-input" id="siloSearch" placeholder="اكتب اسم المركز أو المجمع أو الولاية..." autocomplete="off">
+      <div class="dd" id="dropdown"></div>
+    </div>
+  </div>
+  <div id="infoCard" style="display:none">
+    <div class="g2">
+      <div class="field"><label>الولاية</label><input type="text" id="f_w" readonly></div>
+      <div class="field"><label>المجمع</label><input type="text" id="f_c" readonly></div>
+      <div class="field"><label>المعتمدية</label><input type="text" id="f_d" readonly></div>
+      <div class="field"><label>المركز أو الخزان</label><input type="text" id="f_ce" readonly></div>
+    </div>
+    <div class="field"><label>طاقة الخزن بالقنطار</label><input type="number" id="f_cap" placeholder="أدخل الطاقة إن توفرت" min="0"></div>
+    <div class="gps-info r" id="gpsCard">جارٍ تحديد الموقع الجغرافي تلقائياً...</div>
+  </div>
+</div>
+
+<div id="saisieSection" style="display:none">
+
+<div class="card">
+  <div class="stitle">(1) الكميات الجملية المقبولة من الفلاحين — بالقنطار</div>
+  <div class="g4">
+    <div class="field"><label>القمح الصلب</label><input type="number" class="q1" placeholder="0" min="0"></div>
+    <div class="field"><label>القمح اللين</label><input type="number" class="q1" placeholder="0" min="0"></div>
+    <div class="field"><label>الشعير</label><input type="number" class="q1" placeholder="0" min="0"></div>
+    <div class="field"><label>التريتيكال</label><input type="number" class="q1" placeholder="0" min="0"></div>
+  </div>
+  <div class="tot"><span>المجموع (1)</span><strong id="t1">0 ق</strong></div>
+</div>
+
+<div class="card">
+  <div class="stitle">(2) القبول من مراكز أخرى تابعة للمجمع — بالقنطار</div>
+  <div class="g4">
+    <div class="field"><label>القمح الصلب</label><input type="number" class="q2" placeholder="0" min="0"></div>
+    <div class="field"><label>القمح اللين</label><input type="number" class="q2" placeholder="0" min="0"></div>
+    <div class="field"><label>الشعير</label><input type="number" class="q2" placeholder="0" min="0"></div>
+    <div class="field"><label>التريتيكال</label><input type="number" class="q2" placeholder="0" min="0"></div>
+  </div>
+  <div class="tot"><span>المجموع (2)</span><strong id="t2">0 ق</strong></div>
+</div>
+
+<div class="card">
+  <div class="stitle">(3) الوسق إلى مراكز أخرى تابعة للمجمع — بالقنطار</div>
+  <div class="g4">
+    <div class="field"><label>القمح الصلب</label><input type="number" class="q3" placeholder="0" min="0"></div>
+    <div class="field"><label>القمح اللين</label><input type="number" class="q3" placeholder="0" min="0"></div>
+    <div class="field"><label>الشعير</label><input type="number" class="q3" placeholder="0" min="0"></div>
+    <div class="field"><label>التريتيكال</label><input type="number" class="q3" placeholder="0" min="0"></div>
+  </div>
+  <div class="tot"><span>المجموع (3)</span><strong id="t3">0 ق</strong></div>
+</div>
+
+<div class="card">
+  <div class="stitle">(4) الكميات الجملية المسلّمة إلى OC — بالقنطار</div>
+  <div class="g4">
+    <div class="field"><label>القمح الصلب</label><input type="number" class="q4" placeholder="0" min="0"></div>
+    <div class="field"><label>القمح اللين</label><input type="number" class="q4" placeholder="0" min="0"></div>
+    <div class="field"><label>الشعير</label><input type="number" class="q4" placeholder="0" min="0"></div>
+    <div class="field"><label>التريتيكال</label><input type="number" class="q4" placeholder="0" min="0"></div>
+  </div>
+  <div class="tot"><span>المجموع (4)</span><strong id="t4">0 ق</strong></div>
+</div>
+
+<div class="card">
+  <div class="stitle">(5) المخزون = (1)+(2)−(3)−(4)</div>
+  <div class="sg">
+    <div class="sc"><div class="lb">القمح الصلب</div><div class="vl" id="s0">0 ق</div></div>
+    <div class="sc"><div class="lb">القمح اللين</div><div class="vl" id="s1">0 ق</div></div>
+    <div class="sc"><div class="lb">الشعير</div><div class="vl" id="s2">0 ق</div></div>
+    <div class="sc"><div class="lb">التريتيكال</div><div class="vl" id="s3">0 ق</div></div>
+  </div>
+  <div class="tot"><span>المخزون الجملي (5)</span><strong id="t5" style="font-size:15px">0 ق</strong></div>
+  <div class="tw">
+    <div class="tl">نسبة تغطية المخزون / طاقة الخزن : <strong id="tv">—</strong></div>
+    <div class="bt"><div class="bf" id="bf" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="ups">
+  <div class="stitle">الكميات غير المحمية — بالقنطار</div>
+  <div class="field">
+    <label>نوع التخزين</label>
+    <div class="rg">
+      <label class="ro"><input type="radio" name="st" value="هواء طلق"> هواء طلق</label>
+      <label class="ro"><input type="radio" name="st" value="أحواض"> أحواض</label>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="field"><label>القمح الصلب</label><input type="number" class="qn" placeholder="0" min="0"></div>
+    <div class="field"><label>القمح اللين</label><input type="number" class="qn" placeholder="0" min="0"></div>
+    <div class="field"><label>الشعير</label><input type="number" class="qn" placeholder="0" min="0"></div>
+    <div class="field"><label>التريتيكال</label><input type="number" class="qn" placeholder="0" min="0"></div>
+  </div>
+  <div class="tot" style="background:#fff3cd"><span>مجموع الكميات غير المحمية</span><strong id="tn">0 ق</strong></div>
+</div>
+
+<button class="btn-s" id="sbtn" onclick="doSubmit()">
+  <span id="bt">إرسال الفيشة</span>
+  <div class="sp" id="sp"></div>
+</button>
+<button class="btn-r" onclick="doReset()">مركز جديد / إعادة تعيين</button>
+<div class="suc" id="suc"></div>
+<div class="err" id="err"></div>
+</div>
+
+<div class="ftr">
+  <h2>متابعة تجميع الحبوب — المجمعون الخواص 2026</h2>
+  <p>ديوان الحبوب — وزارة الفلاحة والموارد المائية والصيد البحري</p>
+  <div class="uid-txt" id="uid-disp"></div>
+</div>
+
+</div>
+<script>
+// URL Apps Script
+const SHEET_API = 'https://script.google.com/macros/s/AKfycby98H-wHKlhbo9vCtpywWBJPP9lP5l-4-35_X89nSabjIK22Xlq7bNsXbgBpPLytAp4/exec';
+
+// Liste simplifiée des centres
+const SILOS = [
+  {"w":"منوبة","c":"CMA","d":"طبربة","ce":"الشويقي","cap":0},
+  {"w":"منوبة","c":"GSB","d":"برج العامري","ce":"برج العامري","cap":0},
+  {"w":"منوبة","c":"COCEBLE","d":"طبربة","ce":"طبربة","cap":0},
+  {"w":"أريانة","c":"CCGC","d":"سيدي ثابت","ce":"سيدي ثابت","cap":0},
+  {"w":"نابل","c":"CMA","d":"قليبية","ce":"منزل تميم","cap":0},
+  {"w":"بنزرت","c":"CMA","d":"ماطر","ce":"ماطر","cap":0},
+  {"w":"باجة","c":"CMA","d":"باجة الشمالية","ce":"قصر مزوار","cap":0},
+  {"w":"جندوبة","c":"CMA","d":"بوسالم","ce":"بوسالم","cap":0},
+  {"w":"الكاف","c":"CMA","d":"تاجروين","ce":"تاجروين","cap":0},
+  {"w":"سليانة","c":"CMA","d":"قعفور","ce":"قعفور","cap":0},
+  {"w":"القيروان","c":"GMA","d":"سبيخة","ce":"سبيخة","cap":0},
+  {"w":"القصرين","c":"OC","d":"تالة","ce":"تالة","cap":0},
+  {"w":"سيدي بوزيد","c":"OC","d":"مزونة","ce":"مزونة","cap":0},
+  {"w":"سوسة","c":"OC","d":"مساكن","ce":"بوناب","cap":0},
+  {"w":"المهدية","c":"OC","d":"الجم","ce":"الجم","cap":0},
+  {"w":"قفصة","c":"OC","d":"القصر","ce":"قفصة","cap":0}
+];
+
+let sel = null, flt = [], gps = {lat:'', lon:'', acc:''}, uid = '';
+
+function genUID() {
+  let u = localStorage.getItem('dw_uid');
+  if (!u) {
+    u = 'OP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2,4).toUpperCase();
+    localStorage.setItem('dw_uid', u);
+  }
+  return u;
+}
+
+function devInfo() {
+  const ua = navigator.userAgent;
+  let dv = (/Mobile|Android|iPhone|iPad/.test(ua) ? (/iPad/.test(ua) ? 'Tablet' : 'Mobile') : 'Desktop');
+  let br = 'Autre';
+  if (ua.includes('Chrome')) br = 'Chrome';
+  else if (ua.includes('Firefox')) br = 'Firefox';
+  else if (ua.includes('Safari')) br = 'Safari';
+  return {dv, br};
+}
+
+function initGPS() {
+  if (!navigator.geolocation) {
+    setGS('r', 'الموقع غير متاح');
+    return;
+  }
+
+  setGS('w', 'جارٍ تحديد الموقع...');
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      gps = {
+        lat: p.coords.latitude.toFixed(6),
+        lon: p.coords.longitude.toFixed(6),
+        acc: Math.round(p.coords.accuracy)
+      };
+      setGS('', 'تم تحديد الموقع — دقة: ' + gps.acc + ' م');
+      const gc = document.getElementById('gpsCard');
+      if (gc) {
+        gc.className = 'gps-info';
+        gc.textContent = 'الموقع: ' + gps.lat + ' , ' + gps.lon + ' (دقة: ' + gps.acc + ' م)';
+      }
+    },
+    e => {
+      setGS('w', 'لم يُحدَّد الموقع');
+      const gc = document.getElementById('gpsCard');
+      if (gc) {
+        gc.className = 'gps-info w';
+        gc.textContent = 'لم يتم السماح بالوصول للموقع — ستُسجَّل الفيشة بدون إحداثيات GPS';
+      }
+    },
+    { timeout: 10000, enableHighAccuracy: true }
+  );
+}
+
+function setGS(t, m) {
+  const d = document.getElementById('gd');
+  d.className = 'dot' + (t ? ' ' + t : '');
+  document.getElementById('gs').textContent = m;
+}
+
+function chkNet() {
+  const d = document.getElementById('nd');
+  if (navigator.onLine) {
+    d.className = 'dot';
+    document.getElementById('ns').textContent = 'متصل بالإنترنت';
+  } else {
+    d.className = 'dot r';
+    document.getElementById('ns').textContent = 'غير متصل';
+  }
+}
+
+function tick() {
+  document.getElementById('dt').textContent =
+    new Date().toLocaleDateString('ar-TN') + ' ' +
+    new Date().toLocaleTimeString('ar-TN', {hour:'2-digit', minute:'2-digit'});
+}
+
+window.onload = function() {
+  uid = genUID();
+  document.getElementById('uid-disp').textContent = 'معرف الجهاز: ' + uid;
+  initGPS();
+  chkNet();
+  tick();
+  setInterval(tick, 60000);
+  window.addEventListener('online', chkNet);
+  window.addEventListener('offline', chkNet);
+};
+
+function norm(s) {
+  return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+const se = document.getElementById('siloSearch');
+const dd = document.getElementById('dropdown');
+
+function renderDD(items) {
+  dd.innerHTML = '';
+  if (!items.length) {
+    dd.innerHTML = '<div class="nores">لا توجد نتائج</div>';
+    dd.classList.add('open');
+    return;
+  }
+
+  items.slice(0, 50).forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'ddi';
+    d.innerHTML =
+      '<strong>' + s.ce + '</strong> <span style="font-size:11px;color:#888">' + s.c +
+      '</span><span class="sub">' + s.w + ' — ' + s.d + '</span>';
+    d.onclick = () => selSilo(s);
+    dd.appendChild(d);
+  });
+  dd.classList.add('open');
+}
+
+se.addEventListener('input', function() {
+  const q = norm(this.value);
+  if (q.length < 1) {
+    dd.classList.remove('open');
+    return;
+  }
+
+  flt = SILOS.filter(s =>
+    norm(s.ce).includes(q) ||
+    norm(s.c).includes(q) ||
+    norm(s.w).includes(q) ||
+    norm(s.d).includes(q)
+  );
+  renderDD(flt);
+});
+
+se.addEventListener('focus', function() {
+  if (this.value.length > 0 && flt.length) dd.classList.add('open');
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.si-wrap')) dd.classList.remove('open');
+});
+
+function selSilo(s) {
+  sel = s;
+  dd.classList.remove('open');
+  se.value = s.ce + ' — ' + s.c + ' (' + s.w + ')';
+  document.getElementById('f_w').value = s.w;
+  document.getElementById('f_c').value = s.c;
+  document.getElementById('f_d').value = s.d;
+  document.getElementById('f_ce').value = s.ce;
+  document.getElementById('f_cap').value = s.cap > 0 ? s.cap : '';
+  document.getElementById('infoCard').style.display = 'block';
+  document.getElementById('saisieSection').style.display = 'block';
+  rstQ();
+}
+
+function gs(cls) {
+  return [...document.querySelectorAll('.' + cls)]
+    .reduce((a, el) => a + (parseFloat(el.value) || 0), 0);
+}
+
+function gi(cls, i) {
+  return parseFloat(document.querySelectorAll('.' + cls)[i].value) || 0;
+}
+
+function fmt(n) {
+  return n.toLocaleString('ar-TN', {maximumFractionDigits: 1}) + ' ق';
+}
+
+function calc() {
+  ['q1','q2','q3','q4'].forEach((c, i) => {
+    document.getElementById('t' + (i + 1)).textContent = fmt(gs(c));
+  });
+
+  const sk = [0,1,2,3].map(i => gi('q1',i) + gi('q2',i) - gi('q3',i) - gi('q4',i));
+  sk.forEach((v, i) => document.getElementById('s' + i).textContent = fmt(v));
+
+  const tot = sk.reduce((a,b) => a + b, 0);
+  document.getElementById('t5').textContent = fmt(tot);
+
+  const cap = parseFloat(document.getElementById('f_cap').value) || 0;
+  if (cap > 0) {
+    const p = Math.min(Math.round(tot / cap * 100), 100);
+    document.getElementById('tv').textContent = p + '%';
+    document.getElementById('bf').style.width = p + '%';
+  } else {
+    document.getElementById('tv').textContent = '—';
+    document.getElementById('bf').style.width = '0%';
+  }
+
+  document.getElementById('tn').textContent = fmt(gs('qn'));
+}
+
+document.addEventListener('input', function(e) {
+  if (e.target.matches('.q1,.q2,.q3,.q4,.qn') || e.target.id === 'f_cap') calc();
+});
+
+async function doSubmit() {
+  if (!sel) {
+    alert('الرجاء اختيار المركز أولاً');
+    return;
+  }
+
+  const btn = document.getElementById('sbtn');
+  const sp = document.getElementById('sp');
+  const bt = document.getElementById('bt');
+  const err = document.getElementById('err');
+
+  err.style.display = 'none';
+  btn.disabled = true;
+  bt.textContent = 'جارٍ الإرسال...';
+  sp.style.display = 'block';
+
+  const st = document.querySelector('input[name=st]:checked');
+  const di = devInfo();
+  const sk = [0,1,2,3].map(i => gi('q1',i) + gi('q2',i) - gi('q3',i) - gi('q4',i));
+  const cap = parseFloat(document.getElementById('f_cap').value) || 0;
+  const tot = sk.reduce((a,b) => a + b, 0);
+
+  const pay = {
+    timestamp: new Date().toISOString(),
+    wilaya: sel.w,
+    collecteur: sel.c,
+    delegation: sel.d,
+    centre: sel.ce,
+    capacite: cap,
+
+    q1_dur: gi('q1',0), q1_ten: gi('q1',1), q1_org: gi('q1',2), q1_tri: gi('q1',3), q1_tot: gs('q1'),
+    q2_dur: gi('q2',0), q2_ten: gi('q2',1), q2_org: gi('q2',2), q2_tri: gi('q2',3), q2_tot: gs('q2'),
+    q3_dur: gi('q3',0), q3_ten: gi('q3',1), q3_org: gi('q3',2), q3_tri: gi('q3',3), q3_tot: gs('q3'),
+    q4_dur: gi('q4',0), q4_ten: gi('q4',1), q4_org: gi('q4',2), q4_tri: gi('q4',3), q4_tot: gs('q4'),
+
+    s_dur: sk[0], s_ten: sk[1], s_org: sk[2], s_tri: sk[3], s_tot: tot,
+
+    np_type: st ? st.value : '',
+    np_dur: gi('qn',0), np_ten: gi('qn',1), np_org: gi('qn',2), np_tri: gi('qn',3), np_tot: gs('qn'),
+
+    taux: cap > 0 ? Math.round(tot / cap * 100) + '%' : '—',
+    gps_lat: gps.lat,
+    gps_lon: gps.lon,
+    gps_acc: gps.acc,
+    device: di.dv,
+    browser: di.br,
+    uid: uid
+  };
+
+  try {
+    await fetch(SHEET_API, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(pay)
+    });
+
+    showSuc(pay);
+  } catch (e) {
+    err.style.display = 'block';
+    err.textContent = 'خطأ في الإرسال إلى Google Sheet';
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    bt.textContent = 'إرسال الفيشة';
+    sp.style.display = 'none';
+  }
+}
+
+function showSuc(p) {
+  const m = document.getElementById('suc');
+  m.style.display = 'block';
+  m.innerHTML =
+    '<strong>تم إرسال الفيشة بنجاح!</strong><br>المركز: ' + p.centre +
+    ' — ' + p.collecteur +
+    '<br>المخزون الجملي: ' + p.s_tot.toLocaleString('ar-TN') + ' ق' +
+    '<br>المعرف: ' + p.uid +
+    (p.gps_lat ? '<br>الموقع: ' + p.gps_lat + ' , ' + p.gps_lon : '');
+
+  setTimeout(() => { m.style.display = 'none'; }, 7000);
+}
+
+function rstQ() {
+  document.querySelectorAll('.q1,.q2,.q3,.q4,.qn').forEach(el => el.value = '');
+  document.querySelectorAll('input[name=st]').forEach(r => r.checked = false);
+  ['t1','t2','t3','t4','t5','tn'].forEach(id => document.getElementById(id).textContent = '0 ق');
+  ['s0','s1','s2','s3'].forEach(id => document.getElementById(id).textContent = '0 ق');
+  document.getElementById('tv').textContent = '—';
+  document.getElementById('bf').style.width = '0%';
+  document.getElementById('suc').style.display = 'none';
+  document.getElementById('err').style.display = 'none';
+}
+
+function doReset() {
+  sel = null;
+  se.value = '';
+  flt = [];
+  document.getElementById('infoCard').style.display = 'none';
+  document.getElementById('saisieSection').style.display = 'none';
+  se.focus();
+}
+</script>
+</body>
+</html>
